@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banners | G5 Imprints Pricing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">G5 Imprints</a>
+      <nav>
+        <a href="/index.html">Home</a>
+        <a href="/banners.html" class="active">Banners</a>
+        <a href="/hats.html">Hats</a>
+        <a href="/jackets.html">Jackets</a>
+        <a href="/patches.html">Patches</a>
+        <a href="/gallery.html">Gallery</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Banners</h1>
+    <p class="lead">Enter your banner size and options to get an instant quote.</p>
+
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full">
+          <span>Unit</span>
+          <select id="unit">
+            <option value="ft">Feet</option>
+            <option value="in">Inches</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Length</span>
+          <input id="length" type="number" min="1" placeholder="Enter length">
+        </label>
+        <label class="field">
+          <span>Width</span>
+          <input id="width" type="number" min="1" placeholder="Enter width">
+        </label>
+        <label class="field full">
+          <span>Quantity</span>
+          <input id="qty" type="number" min="1" placeholder="Enter quantity">
+        </label>
+        <label class="field">
+          <span>Grommets</span>
+          <select id="grommets">
+            <option value="none">None</option>
+            <option value="plastic">Plastic tab (+$5.00)</option>
+            <option value="metal">Metal (+$2.50)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Indoor or outdoor</span>
+          <select id="location">
+            <option value="indoor">Indoor</option>
+            <option value="outdoor">Outdoor, seamed (+$3.00)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="price-panel">
+        <span class="price-label">Estimated total</span>
+        <strong id="price">—</strong>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
