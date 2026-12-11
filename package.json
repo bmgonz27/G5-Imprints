@@ -1,0 +1,13 @@
+{
+  "name": "g5-imprints",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
