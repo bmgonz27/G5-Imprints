@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | G5 Imprints Pricing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">G5 Imprints</a>
+      <nav>
+        <a href="/index.html">Home</a>
+        <a href="/banners.html">Banners</a>
+        <a href="/hats.html">Hats</a>
+        <a href="/jackets.html">Jackets</a>
+        <a href="/patches.html">Patches</a>
+        <a href="/gallery.html">Gallery</a>
+      </nav>
+      <button type="button" class="contact-btn" popovertarget="contact-popover">Contact us</button>
+      <div id="contact-popover" class="contact-popover" popover>
+        <p class="contact-title">Contact us</p>
+        <span>hello@example.com</span>
+        <span>(555) 010-0100</span>
+        <span>(555) 010-0199</span>
+      </div>
+      <a href="/login.html" class="login-btn active">Log in</a>
+    </div>
+  </header>
+  <main>
+    <div class="card auth-card">
+      <form id="login-form" class="auth-form">
+        <h1>Log in</h1>
+        <p class="lead">If you have a contractor account for this website. You can login here.</p>
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn-primary">Log in</button>
+        <p id="login-msg" class="form-msg"></p>
+      </form>
+    </div>
+  </main>
+  <script type="module">
+    import { signIn } from './auth.js';
+
+    const form = document.getElementById('login-form');
+    const msg = document.getElementById('login-msg');
+    const button = form.querySelector('button');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      msg.textContent = 'Signing in...';
+      try {
+        await signIn(document.getElementById('email').value, document.getElementById('password').value);
+        window.location.href = '/index.html';
+      } catch (err) {
+        msg.textContent = err.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

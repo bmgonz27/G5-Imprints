@@ -18,11 +18,73 @@
         <a href="/patches.html" class="active">Patches</a>
         <a href="/gallery.html">Gallery</a>
       </nav>
+      <button type="button" class="contact-btn" popovertarget="contact-popover">Contact us</button>
+      <div id="contact-popover" class="contact-popover" popover>
+        <p class="contact-title">Contact us</p>
+        <span>hello@example.com</span>
+        <span>(555) 010-0100</span>
+        <span>(555) 010-0199</span>
+      </div>
+      <a href="/login.html" class="login-btn">Log in</a>
     </div>
   </header>
   <main>
     <h1>Patches</h1>
-    <p class="lead">Coming soon...</p>
+    <p class="lead">Enter your patch size and options to get an instant quote.</p>
+
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full">
+          <span>Patch type</span>
+          <select id="type">
+            <option value="PATCH-EMB-RATE" data-sku="PATCH-EMB-RATE" data-label="Embroidered">Embroidered</option>
+            <option value="PATCH-PVC-RATE" data-sku="PATCH-PVC-RATE" data-label="PVC">PVC</option>
+            <option value="PATCH-LEATHER-RATE" data-sku="PATCH-LEATHER-RATE" data-label="Leather">Leather</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Length (in)</span>
+          <input id="length" type="number" min="0.5" step="0.25" placeholder="Enter length">
+        </label>
+        <label class="field">
+          <span>Width (in)</span>
+          <input id="width" type="number" min="0.5" step="0.25" placeholder="Enter width">
+        </label>
+        <label class="field full">
+          <span>Quantity</span>
+          <input id="qty" type="number" min="1" placeholder="Enter quantity">
+        </label>
+        <label class="field">
+          <span>Backing</span>
+          <select id="backing">
+            <option value="">None</option>
+            <option value="PATCH-VELCRO" data-sku="PATCH-VELCRO" data-label="Velcro">Velcro</option>
+            <option value="PATCH-IRON-ON" data-sku="PATCH-IRON-ON" data-label="Iron-on">Iron-on</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Border</span>
+          <select id="merrow">
+            <option value="no">Standard</option>
+            <option value="yes" data-sku="PATCH-MERROW" data-label="Merrow border">Merrow border</option>
+          </select>
+        </label>
+        <p class="hint full">Every patch order includes a one-time setup fee.</p>
+      </div>
+
+      <div class="price-panel">
+        <span class="price-label">
+          Estimated total
+          <span id="contract-label" class="contract-badge" hidden>Contract pricing</span>
+        </span>
+        <div class="price-value">
+          <strong id="price">Loading…</strong>
+          <span id="price-note" class="price-note"></span>
+        </div>
+      </div>
+    </div>
   </main>
+  <script type="module" src="patches.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

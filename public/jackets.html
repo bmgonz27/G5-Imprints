@@ -18,11 +18,60 @@
         <a href="/patches.html">Patches</a>
         <a href="/gallery.html">Gallery</a>
       </nav>
+      <button type="button" class="contact-btn" popovertarget="contact-popover">Contact us</button>
+      <div id="contact-popover" class="contact-popover" popover>
+        <p class="contact-title">Contact us</p>
+        <span>hello@example.com</span>
+        <span>(555) 010-0100</span>
+        <span>(555) 010-0199</span>
+      </div>
+      <a href="/login.html" class="login-btn">Log in</a>
     </div>
   </header>
   <main>
     <h1>Jackets</h1>
-    <p class="lead">Coming soon...</p>
+    <p class="lead">Pick a jacket, color, size and decoration to get an instant quote.</p>
+
+    <div class="card">
+      <div class="form-grid">
+        <label class="field full">
+          <span>Style</span>
+          <select id="product"></select>
+        </label>
+        <label class="field">
+          <span>Color</span>
+          <select id="color"></select>
+        </label>
+        <label class="field">
+          <span>Size</span>
+          <select id="size"></select>
+        </label>
+        <label class="field full">
+          <span>Quantity</span>
+          <input id="qty" type="number" min="1" placeholder="Enter quantity">
+        </label>
+        <fieldset class="field full checks">
+          <legend>Decoration</legend>
+            <label class="check"><input type="checkbox" value="JACKET-EMB-CHEST"><span data-sku="JACKET-EMB-CHEST" data-label="Left chest embroidery">Left chest embroidery</span></label>
+            <label class="check"><input type="checkbox" value="JACKET-PRINT-BACK"><span data-sku="JACKET-PRINT-BACK" data-label="Full back print">Full back print</span></label>
+            <label class="check"><input type="checkbox" value="JACKET-NAME"><span data-sku="JACKET-NAME" data-label="Personalized name">Personalized name</span></label>
+          <p class="hint">2XL and 3XL sizes include a size upcharge.</p>
+        </fieldset>
+      </div>
+
+      <div class="price-panel">
+        <span class="price-label">
+          Estimated total
+          <span id="contract-label" class="contract-badge" hidden>Contract pricing</span>
+        </span>
+        <div class="price-value">
+          <strong id="price">Loading…</strong>
+          <span id="price-note" class="price-note"></span>
+        </div>
+      </div>
+    </div>
   </main>
+  <script type="module" src="jackets.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

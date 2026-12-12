@@ -70,6 +70,72 @@ nav a {
 nav a:hover { color: var(--text); background: var(--bg); }
 nav a.active { color: var(--accent); background: var(--accent-soft); }
 
+nav { margin-right: auto; }
+
+.login-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.login-btn:hover,
+.login-btn.active { opacity: 0.85; }
+
+/* Contact us */
+.contact-btn {
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.contact-btn:hover { color: var(--text); background: var(--bg); }
+
+.contact-popover {
+  position: fixed;
+  inset: auto;
+  top: 72px;
+  right: max(1rem, calc((100vw - 960px) / 2 + 1.5rem));
+  margin: 0;
+  min-width: 220px;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  color: var(--text);
+}
+
+.contact-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.contact-popover span { font-size: 0.95rem; }
+
 /* Page content */
 main {
   max-width: 960px;
@@ -169,12 +235,117 @@ select:focus {
   letter-spacing: 0.04em;
 }
 
+.price-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.price-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.price-note:empty { display: none; }
+
+/* Checkbox groups */
+.checks {
+  margin: 0;
+  padding: 0;
+  border: none;
+  gap: 0.5rem;
+}
+
+.checks legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.check:hover { border-color: #cdd2da; }
+.check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.hint {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hint.full { grid-column: 1 / -1; }
+.field[hidden] { display: none; }
+
+.contract-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.contract-badge[hidden] { display: none; }
+
 #price {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-align: right;
 }
+
+/* Login */
+.auth-card { max-width: 400px; }
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2rem;
+}
+
+.auth-form h1 { margin: 0; font-size: 1.6rem; }
+.auth-form .lead { margin: -0.6rem 0 0.4rem; font-size: 0.95rem; }
+
+.btn-primary {
+  height: 44px;
+  margin-top: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.form-msg { margin: 0; min-height: 1.5em; font-size: 0.9rem; color: var(--muted); text-align: center; }
 
 /* Small screens */
 @media (max-width: 640px) {

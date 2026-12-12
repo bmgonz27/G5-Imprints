@@ -1,27 +1,37 @@
-const $ = (id) => document.getElementById(id);
+// Banners page
+import { watchCatalog, updatePriceLabels, showQuote, roundCents } from './catalog.js';
+import { calculateBannerPrice } from './banner-pricing.js';
 
-async function update() {
-  if (!$('width').value || !$('length').value) {
-    $('price').textContent = '—';
-    return;
+const $ = (id) => document.getElementById(id);
+let catalog = { status: 'loading' };
+
+function render() {
+  const { status, bySku } = catalog;
+  const contract = Boolean(bySku?.['BANNER-RATE']?.is_contract_price);
+  if (status !== 'ready' || !$('length').value || !$('width').value) {
+    return showQuote(status, null, { contract });
   }
 
-  const params = new URLSearchParams({
-    product: 'banners',
-    width: $('width').value,
-    length: $('length').value,
-    unit: $('unit').value,
-    qty: $('qty').value,
-    grommets: $('grommets').value,
-    seaming: $('location').value === 'outdoor' ? 'yes' : 'no', // outdoor banners are always seamed
-  });
-
-  const res = await fetch(`/api/price?${params}`);
-  const data = await res.json();
-  $('price').textContent = res.ok
-    ? `$${data.total.toFixed(2)} ($${data.unitPrice.toFixed(2)} each)`
-    : data.error;
+  try {
+    const rates = Object.fromEntries(Object.values(bySku).map((item) => [item.sku, item.price]));
+    const each = calculateBannerPrice({
+      length: Number($('length').value),
+      width: Number($('width').value),
+      unit: $('unit').value,
+      grommets: $('grommets').value,
+      outdoor: $('location').value === 'outdoor', // outdoor banners are always seamed
+    }, rates);
+    const qty = Number($('qty').value) || 1;
+    showQuote(status, { each, qty, total: roundCents(each * qty) }, { contract });
+  } catch (err) {
+    showQuote(status, { error: err.message }, { contract });
+  }
 }
 
-document.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', update));
-update();
+watchCatalog((next) => {
+  catalog = next;
+  if (next.status === 'ready') updatePriceLabels(next.bySku);
+  render();
+});
+
+document.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', render));
